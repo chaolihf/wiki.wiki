@@ -66,4 +66,6 @@ print(resp.value)`
 修改后支持一次获取多个指标，指标以；进行分隔，代码参加zabbix/test.py  
 ## 6.3 两次获取获取所有指标
 zabbix存在discover的问题，也就是指标不能一次给出来，如我要获取每个cpu的利用率，那首先要知道有几个cpu，那么可以第一次先获取多少个cpu指标，然后再拼装出来所有2级指标再调用一次，当然后面也可以缓存减少重复调用。 
+具体的指标可以参见zabbix的官方文档
+https://www.zabbix.com/documentation/7.0/en/manual/config/items/itemtypes/zabbix_agent
 
