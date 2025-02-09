@@ -1,7 +1,9 @@
 # 1、使用pgk-config获取windows下所有依赖
+```
  pkg-config gtk4 --cflags --libs
 -ID:/msys64/ucrt64/include/gtk-4.0 -ID:/msys64/ucrt64/include/pango-1.0 -ID:/msys64/ucrt64/include/fribidi -ID:/msys64/ucrt64/include/harfbuzz -ID:/msys64/ucrt64/include/gdk-pixbuf-2.0 -ID:/msys64/ucrt64/include/webp -DLIBDEFLATE_DLL -ID:/msys64/ucrt64/include/cairo -ID:/msys64/ucrt64/include/freetype2 -ID:/msys64/ucrt64/include/libpng16 -ID:/msys64/ucrt64/include/pixman-1 -ID:/msys64/ucrt64/include/graphene-1.0 -ID:/msys64/ucrt64/lib/graphene-1.0/include -mfpmath=sse -msse -msse2 -ID:/msys64/ucrt64/include/glib-2.0 -ID:/msys64/ucrt64/lib/glib-2.0/include -lgtk-4 -lpangocairo-1.0 -lpangowin32-1.0 -lpango-1.0 -lgdk_pixbuf-2.0 -lcairo-gobject -lcairo -lharfbuzz -lvulkan-1.dll -lgraphene-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lint
-对应的task.json任务
+```
+对应的task.json任务  
 ```
 {
 			"type": "cppbuild",
@@ -11,7 +13,7 @@
 				"-g",
 				"${workspaceFolder}/hello-world-gtk.c",
 				"-o",
-				"${workspaceFolder}/release/hello-world-gtk.exe",
+				"D:/msys64/ucrt64/bin/hello-world-gtk.exe",
 				"-ID:/msys64/ucrt64/include/gtk-4.0",
 				"-ID:/msys64/ucrt64/include/pango-1.0",
 				"-ID:/msys64/ucrt64/include/fribidi",
@@ -55,16 +57,16 @@
             "detail": "调试器生成的任务。"
 		}
 ···
-对应的launch.json任务
+对应的launch.json任务  
 ```
  {
             "name": "Run first gtk4 program",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/release/hello-world-gtk.exe",
+            "program": "D:/msys64/ucrt64/bin/hello-world-gtk.exe",
             "args": [],
             "stopAtEntry": false,
-            "cwd": "${workspaceFolder}\\Release",
+            "cwd": "D:/msys64/ucrt64/bin/",
             "environment": [],
             "externalConsole": false, 
             "MIMode": "gdb",
@@ -80,7 +82,7 @@
             "preLaunchTask": "build first gtk4 program",
         },
 ```
-c_cpp_properties.json可以解决部分vscode中找不到文件的问题
+c_cpp_properties.json可以解决部分vscode中找不到文件的问题  
 ···
 {
     "env": {
@@ -109,4 +111,5 @@ c_cpp_properties.json可以解决部分vscode中找不到文件的问题
 
 # 运行
 直接运行报错，提示找不到依赖的dll，但可以在D:\msys64\ucrt64下面运行，后面可以参考这个来安装
-https://www.datatable.online/zh/blog/002-how-to-deploy-gtk-app-on-windows.html
+https://www.datatable.online/zh/blog/002-how-to-deploy-gtk-app-on-windows.html  
+注意修改到D:/msys64/ucrt64/bin/目录下就可以进行调试，也就是说所有需要的文件都在这个目录下。  
