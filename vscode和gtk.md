@@ -56,7 +56,7 @@
             },
             "detail": "调试器生成的任务。"
 		}
-···
+```
 对应的launch.json任务  
 ```
  {
@@ -83,7 +83,7 @@
         },
 ```
 c_cpp_properties.json可以解决部分vscode中找不到文件的问题  
-···
+```
 {
     "env": {
         "myIncludePath": ["${workspaceFolder}"],
@@ -107,7 +107,7 @@ c_cpp_properties.json可以解决部分vscode中找不到文件的问题
     ],
     "version": 4
 }
-···
+```
 
 # 运行
 直接运行报错，提示找不到依赖的dll，但可以在D:\msys64\ucrt64下面运行，后面可以参考这个来安装
