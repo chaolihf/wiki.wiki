@@ -1,0 +1,112 @@
+# 1、使用pgk-config获取windows下所有依赖
+ pkg-config gtk4 --cflags --libs
+-ID:/msys64/ucrt64/include/gtk-4.0 -ID:/msys64/ucrt64/include/pango-1.0 -ID:/msys64/ucrt64/include/fribidi -ID:/msys64/ucrt64/include/harfbuzz -ID:/msys64/ucrt64/include/gdk-pixbuf-2.0 -ID:/msys64/ucrt64/include/webp -DLIBDEFLATE_DLL -ID:/msys64/ucrt64/include/cairo -ID:/msys64/ucrt64/include/freetype2 -ID:/msys64/ucrt64/include/libpng16 -ID:/msys64/ucrt64/include/pixman-1 -ID:/msys64/ucrt64/include/graphene-1.0 -ID:/msys64/ucrt64/lib/graphene-1.0/include -mfpmath=sse -msse -msse2 -ID:/msys64/ucrt64/include/glib-2.0 -ID:/msys64/ucrt64/lib/glib-2.0/include -lgtk-4 -lpangocairo-1.0 -lpangowin32-1.0 -lpango-1.0 -lgdk_pixbuf-2.0 -lcairo-gobject -lcairo -lharfbuzz -lvulkan-1.dll -lgraphene-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lint
+对应的task.json任务
+```
+{
+			"type": "cppbuild",
+			"label": "build first gtk4 program",
+			"command":"d:/msys64/ucrt64/bin/gcc.exe",
+			"args": [
+				"-g",
+				"${workspaceFolder}/hello-world-gtk.c",
+				"-o",
+				"${workspaceFolder}/release/hello-world-gtk.exe",
+				"-ID:/msys64/ucrt64/include/gtk-4.0",
+				"-ID:/msys64/ucrt64/include/pango-1.0",
+				"-ID:/msys64/ucrt64/include/fribidi",
+				"-ID:/msys64/ucrt64/include/harfbuzz",
+				"-ID:/msys64/ucrt64/include/gdk-pixbuf-2.0",
+				"-ID:/msys64/ucrt64/include/webp",
+				"-DLIBDEFLATE_DLL",
+				"-ID:/msys64/ucrt64/include/cairo",
+				"-ID:/msys64/ucrt64/include/freetype2",
+				"-ID:/msys64/ucrt64/include/libpng16",
+				"-ID:/msys64/ucrt64/include/pixman-1",
+				"-ID:/msys64/ucrt64/include/graphene-1.0",
+				"-ID:/msys64/ucrt64/lib/graphene-1.0/include",
+				"-mfpmath=sse",
+				"-msse",
+				"-msse2",
+				"-ID:/msys64/ucrt64/include/glib-2.0",
+				"-ID:/msys64/ucrt64/lib/glib-2.0/include",
+				"-lgtk-4",
+				"-lpangocairo-1.0",
+				"-lpangowin32-1.0",
+				"-lpango-1.0",
+				"-lgdk_pixbuf-2.0",
+				"-lcairo-gobject",
+				"-lcairo",
+				"-lharfbuzz",
+				"-lvulkan-1.dll",
+				"-lgraphene-1.0",
+				"-lgio-2.0",
+				"-lgobject-2.0",
+				"-lglib-2.0",
+				"-lintl",
+			],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "调试器生成的任务。"
+		}
+···
+对应的launch.json任务
+```
+ {
+            "name": "Run first gtk4 program",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/release/hello-world-gtk.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}\\Release",
+            "environment": [],
+            "externalConsole": false, 
+            "MIMode": "gdb",
+            "miDebuggerPath": "gdb.exe",
+            "additionalSOLibSearchPath": "${workspaceFolder}\\Release",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "build first gtk4 program",
+        },
+```
+c_cpp_properties.json可以解决部分vscode中找不到文件的问题
+···
+{
+    "env": {
+        "myIncludePath": ["${workspaceFolder}"],
+        "myDefines": ["DEBUG", "MY_FEATURE=1"]
+    },
+    "configurations": [
+        {
+            "name": "Win32",
+            "compilerPath": "d:/msys64/ucrt64/bin/gcc.exe",
+            "includePath": ["${myIncludePath}","D:\\msys64\\ucrt64\\include\\gtk-4.0"],
+            "intelliSenseMode": "windows-msvc-x64",
+            "cStandard": "c17",
+            "cppStandard": "gnu++17",
+            "browse": {
+                "path": ["${myIncludePath}", "${workspaceFolder}"]
+            },
+            "forcedInclude": [
+                "D:/msys64/ucrt64/include/gtk-4.0"
+            ]
+        }
+    ],
+    "version": 4
+}
+···
+
+# 运行
+直接运行报错，提示找不到依赖的dll，但可以在D:\msys64\ucrt64下面运行，后面可以参考这个来安装
+https://www.datatable.online/zh/blog/002-how-to-deploy-gtk-app-on-windows.html
