@@ -113,3 +113,9 @@ c_cpp_properties.json可以解决部分vscode中找不到文件的问题
 直接运行报错，提示找不到依赖的dll，但可以在D:\msys64\ucrt64下面运行，后面可以参考这个来安装
 https://www.datatable.online/zh/blog/002-how-to-deploy-gtk-app-on-windows.html  
 注意修改到D:/msys64/ucrt64/bin/目录下就可以进行调试，也就是说所有需要的文件都在这个目录下。  
+
+# 问题
+## 使用gogtk时提示找不到pkg_config gobject-introspection-1.0
+pacman -S mingw-w64-ucrt-x86_64-gobject-introspection  
+注意需要修改系统环境变量PATH，指向对应的bin目录，如D:\msys64\ucrt64\bin  
+增加PKG_CONFIG_PATH指向D:\msys64\ucrt64\lib\pkgconfig:D:\msys64\ucrt64\share\pkgconfig  
