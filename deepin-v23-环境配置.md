@@ -30,7 +30,7 @@ git config --global user.email "lichao01"
 debian
 ```
 sudo apt-get update
-sudo apt-get install libx11-dev
+sudo apt-get install libx11-dev gdb
 sudo apt-get install libgtk-4-1 libgtk-4-dev
 sudo apt-get install libglib2.0-dev
 sudo apt-get install libpango1.0-dev
@@ -44,4 +44,8 @@ sudo dnf install gtk3-devel
 go env -w  GOPROXY=https://goproxy.cn,direct  
 9、设置vscode标题栏  
 设置window.titlebarstyle为custom,这样就可以隐藏标题栏了  
-
+10、gtk开发调试
+```
+sudo apt-get install gdb
+export LD_LIBRARY_PATH=/home/lichao/golang/OneClient/Release:$LD_LIBRARY_PATH
+```
