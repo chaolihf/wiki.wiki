@@ -27,13 +27,17 @@ git config --global user.name "chaolihf"
 git config --global user.email "lichao01"
 ```
 7. 安装包
+初步应用cef+gtk4有冲突，切换回cef+gtk3  
 debian
 ```
 sudo apt-get update
 sudo apt-get install libx11-dev gdb
-sudo apt-get install libgtk-4-1 libgtk-4-dev
+sudo apt-get install llibgtk-3-0 libgtk-3-dev
 sudo apt-get install libglib2.0-dev
 sudo apt-get install libpango1.0-dev
+# 查看关联的包头等信息
+pkg-config --cflags gtk+-3.0
+pkg-config --libs gtk+-3.0
 ```
 redhat
 ```
@@ -51,3 +55,5 @@ export LD_LIBRARY_PATH=/home/lichao/golang/OneClient/Release:$LD_LIBRARY_PATH
 ```
 11、安装edge  
 sudo apt-get install fonts-liberation
+12、 vscode中切换环境  
+可以在c_cpp_properties.json定义多套环境配置，在vscode的右下角状态栏有当前配置信息，可以点击进行切换不同的环境。  
