@@ -49,3 +49,5 @@ go env -w  GOPROXY=https://goproxy.cn,direct
 sudo apt-get install gdb
 export LD_LIBRARY_PATH=/home/lichao/golang/OneClient/Release:$LD_LIBRARY_PATH
 ```
+11、安装edge  
+sudo apt-get install fonts-liberation
