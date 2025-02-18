@@ -54,7 +54,9 @@ sudo apt-get install gdb
 export LD_LIBRARY_PATH=/home/lichao/golang/OneClient/Release:$LD_LIBRARY_PATH
 ```
 11、安装edge  
+```
 sudo apt-get install fonts-liberation
+```
 12、 vscode中切换环境  
 可以在c_cpp_properties.json定义多套环境配置，选择c_cpp_properties.json文件后在vscode的右下角状态栏有当前配置信息，可以点击进行切换不同的环境。  
 13、 安装远程桌面工具  
