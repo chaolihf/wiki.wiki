@@ -32,7 +32,7 @@ debian
 ```
 sudo apt-get update
 sudo apt-get install libx11-dev gdb
-sudo apt-get install llibgtk-3-0 libgtk-3-dev
+sudo apt-get install libgtk-3-0 libgtk-3-dev
 sudo apt-get install libglib2.0-dev
 sudo apt-get install libpango1.0-dev
 # 查看关联的包头等信息
@@ -56,4 +56,10 @@ export LD_LIBRARY_PATH=/home/lichao/golang/OneClient/Release:$LD_LIBRARY_PATH
 11、安装edge  
 sudo apt-get install fonts-liberation
 12、 vscode中切换环境  
-可以在c_cpp_properties.json定义多套环境配置，在vscode的右下角状态栏有当前配置信息，可以点击进行切换不同的环境。  
+可以在c_cpp_properties.json定义多套环境配置，选择c_cpp_properties.json文件后在vscode的右下角状态栏有当前配置信息，可以点击进行切换不同的环境。  
+13、 安装远程桌面工具  
+```
+sudo apt-add-repository ppa:remmina-ppa-team/remmina-next
+sudo apt update
+sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret
+```
