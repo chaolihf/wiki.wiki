@@ -119,3 +119,22 @@ https://www.datatable.online/zh/blog/002-how-to-deploy-gtk-app-on-windows.html
 pacman -S mingw-w64-ucrt-x86_64-gobject-introspection  
 注意需要修改系统环境变量PATH，指向对应的bin目录，如D:\msys64\ucrt64\bin  
 增加PKG_CONFIG_PATH指向D:\msys64\ucrt64\lib\pkgconfig:D:\msys64\ucrt64\share\pkgconfig  
+
+## pixbuf加载失败
+```
+错误信息：
+(windowshelper.exe:2392): Gtk-WARNING **: 23:49:44.385: Could not load a pixbuf from /org/gtk/libgtk/icons/16x16/status/window-minimize-symbolic.symbolic.png.
+This may indicate that pixbuf loaders or the mime database could not be found.
+**
+Gtk:ERROR:../gtk+-3.24.43/gtk/gtkiconhelper.c:495:ensure_surface_for_gicon: assertion failed (error == NULL): Failed to load C:\msys64\ucrt64\share\icons\Adwaita\16x16/status\image-missing.png: Unrecognized image file format (gdk-pixbuf-error-quark, 3)
+initialize_gtk 3.24.43
+create_gtk_window
+Bail out! Gtk:ERROR:../gtk+-3.24.43/gtk/gtkiconhelper.c:495:ensure_surface_for_gicon: assertion failed (error == NULL): Failed to load C:\msys64\ucrt64\share\icons\Adwaita\16x16/status\image-missing.png: Unrecognized image file format (gdk-pixbuf-error-quark, 3)
+
+
+解决步骤：
+pacman -S mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-gdk-pixbuf2 mingw-w64-ucrt-x86_64-adwaita-icon-theme-legacy mingw-w64-ucrt-x86_64-adwaita-icon-theme
+将C:\msys64\ucrt64\share\icons\AdwaitaLegacy\16x16\status拷贝到C:\msys64\ucrt64\share\icons\Adwaita\16x16\status
+export GDK_PIXBUF_MODULE_FILE=C:/msys64/ucrt64/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+C:\msys64\ucrt64\lib\gdk-pixbuf-2.0目录拷贝到release\lib\C:\msys64\ucrt64\lib
+```
