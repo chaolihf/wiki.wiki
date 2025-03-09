@@ -35,6 +35,11 @@ sudo apt-get install libx11-dev gdb
 sudo apt-get install libgtk-3-0 libgtk-3-dev
 sudo apt-get install libglib2.0-dev
 sudo apt-get install libpango1.0-dev
+
+windows下gtk3有问题，测试gtk4是可以的，再次尝试linux下gtk4是否有问题。
+pacman -S mingw-w64-ucrt-x86_64-graphene
+pacman -Q -l|grep graphene
+
 # 查看关联的包头等信息
 pkg-config --cflags gtk+-3.0
 pkg-config --libs gtk+-3.0
