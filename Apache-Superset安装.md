@@ -20,3 +20,14 @@ docker restart xxx
 
 # 4、访问
 http://localhost:8088
+
+# 5、安装pg
+apt install postgresql
+/etc/postgresql/16/main/postgresql.conf修改listen_addresses
+/etc/postgresql/16/main/pg_hba.conf增加host all all 0.0.0.0/0 md5
+systemctl restart postgresql
+su - postgres
+psql
+create user superset with password 'superset';
+create database superset with owner superset;
+superset
