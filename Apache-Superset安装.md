@@ -33,6 +33,23 @@ psql
 create user superset with password 'superset';
 create database superset with owner superset;
 superset
+```
+# 5、容器内部安装
+```
 如果需要在容器内运行需要在容器启动得时候加上--privileged
 docker exec -it -u root [ContainerID] /bin/bash
+替换apt源
+修改/etc/apt/sources.list参考https://mirrors.tuna.tsinghua.edu.cn/help/debian/
+如下面
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-updates main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian/ bookworm-backports main contrib non-free non-free-firmware
+deb https://mirrors.tuna.tsinghua.edu.cn/debian-security bookworm-security main contrib non-free non-free-firmware
+
+
+apt update
+apt install vim net-tools procps inetutils-ping
+如果需要在superset中使用pgsql需要安装下面的驱动
+pip install psycopg2-binary -i https://pypi.tuna.tsinghua.edu.cn/simple
+psql -h 172.17.0.1 -U superset -d superset
 ```
