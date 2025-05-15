@@ -53,3 +53,13 @@ apt install vim net-tools procps inetutils-ping
 pip install psycopg2-binary -i https://pypi.tuna.tsinghua.edu.cn/simple
 psql -h 172.17.0.1 -U superset -d superset
 ```
+
+# 6、嵌入
+```
+参考https://www.tetranyde.com/blog/embedding-superset
+修改supeset/config.py文件
+EMBEDDED_SUPERSET改为True，这个需要重启服务
+修改PUBLIC_ROLE_LIKE: Optional[str] = "Gamma"
+需要superset init 重新初始化，主要执行的时候需要在根目录
+
+```
