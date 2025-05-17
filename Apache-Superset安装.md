@@ -59,7 +59,26 @@ psql -h 172.17.0.1 -U superset -d superset
 参考https://www.tetranyde.com/blog/embedding-superset
 修改supeset/config.py文件
 EMBEDDED_SUPERSET改为True，这个需要重启服务
+ENABLE_TEMPLATE_PROCESSING改为True，这个需要重启服务
 修改PUBLIC_ROLE_LIKE: Optional[str] = "Gamma"
 需要superset init 重新初始化，主要执行的时候需要在根目录
+
+```
+# 7、动态语句
+```
+如这样的语句select * from tables where table_name like '%{{ url_param('myname') }}%'
+使用如下方式访问
+http://localhost:8088/superset/dashboard/1/?myname=z
+
+{{ current_username() }}     当前登录用户名
+{{ current_username(add_to_cache_keys=False) }}   不从缓存中获取登录用户名，默认从缓存获取
+{{ current_user_id()}}    当前登录用户ID
+{{ current_user_id(add_to_cache_keys=False) }}  不从缓存中获取登录用户ID，默认从缓存获取
+{{ url_param('custom_variable') }} url 参数，比如127.0.0.1：8001\dashboard?abc=123，参数就是{{ url_param('abc') }}  结果就是123
+{{ cache_key_wrapper() }}   还没有弄明白啥用
+{{ filter_values("字段名") }}  获取dashboard filter_box组件对某个字段的筛选结果
+{{ from_dttm }}  获取dashboard filter_box组件日期筛选的开始时间
+{{ to_dttm }}   获取dashboard filter_box组件日期筛选的结束时间
+{{ get_filters() }}  暂时没有弄明白
 
 ```
