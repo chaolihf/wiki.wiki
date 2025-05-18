@@ -59,10 +59,11 @@ psql -h 172.17.0.1 -U superset -d superset
 参考https://www.tetranyde.com/blog/embedding-superset
 修改supeset/config.py文件
 EMBEDDED_SUPERSET改为True，这个需要重启服务
-ENABLE_TEMPLATE_PROCESSING改为True，这个需要重启服务
+ENABLE_TEMPLATE_PROCESSING改为True，这个需要重启服务和superset init
+BABEL_DEFAULT_LOCALE的值为zh,并且要删除后面的LANGAUAGE
 修改PUBLIC_ROLE_LIKE: Optional[str] = "Gamma"
 需要superset init 重新初始化，主要执行的时候需要在根目录
-
+设置SQLALCHEMY_DATABASE_URI为postgresql://superset:superset@172.17.0.1:5432/superset?sslmode=require
 ```
 # 7、动态语句
 ```
@@ -82,3 +83,5 @@ http://localhost:8088/superset/dashboard/1/?myname=z
 {{ get_filters() }}  暂时没有弄明白
 
 ```
+
+https://docs.preset.io/docs/getting-started
