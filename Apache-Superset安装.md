@@ -94,4 +94,5 @@ docker save mysuperset > mysuperset.tar
 高版本导入到低版本不能直接使用docker load，否则会报open /home/docker/tmp/docker-import-038887885/xxx/json: no such file or directory类似的错误
 可以使用下面的命令 
 cat superset.tar | docker import - mysuperset:v1
+离线安装 参考https://blog.csdn.net/m290665198/article/details/139211842
 ```
