@@ -85,3 +85,13 @@ http://localhost:8088/superset/dashboard/1/?myname=z
 ```
 
 https://docs.preset.io/docs/getting-started
+
+# 8、内网导入
+```
+修改
+docker commit 8 mysuperset
+docker save mysuperset > mysuperset.tar
+高版本导入到低版本不能直接使用docker load，否则会报open /home/docker/tmp/docker-import-038887885/xxx/json: no such file or directory类似的错误
+可以使用下面的命令 
+cat superset.tar | docker import - mysuperset:v1
+```
