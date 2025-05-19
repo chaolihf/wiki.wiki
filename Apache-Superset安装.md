@@ -95,4 +95,12 @@ docker save mysuperset > mysuperset.tar
 可以使用下面的命令 
 cat superset.tar | docker import - mysuperset:v1
 离线安装 参考https://blog.csdn.net/m290665198/article/details/139211842
+
+在/usr/bin/run-server.sh中加入
+export SUPERSET_SECRET_KEY='YG4KuBAiyeqVUo6gCZOF5bqqiInSePWE2A3YU2HzgiDyIxKpZqoW3EEi'
+export SUPERSET_ENV=production
+export FLASK_APP="superset.app:create_app()"
+可以使用docker run -it mysupsert:v1 /bin/bash先启动镜像，然后docker cp相关文件进入相关容器，然后修改参数是使用docker commit mysuperset:v6生成新的镜像
+docker run -p 8088:8088 -d --privileged -u superset  mysuperset:v6  /usr/bin/run-server.sh
+
 ```
