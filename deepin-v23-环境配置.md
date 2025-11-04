@@ -70,3 +70,10 @@ sudo apt-add-repository ppa:remmina-ppa-team/remmina-next
 sudo apt update
 sudo apt install remmina remmina-plugin-rdp remmina-plugin-secret
 ```
+14、 安装android虚拟机  
+参考https://bbs.deepin.org.cn/post/284668
+```
+echo "deb [trusted=true] https://repo.gxde.top/gxde-os/hetao/ ./" | sudo tee /etc/apt/sources.list.d/gxde-kmre.list
+sudo apt update
+sudo apt install kmre
+```
